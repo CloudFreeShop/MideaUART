@@ -137,7 +137,9 @@ class ApplianceBase {
   // Appliance type
   ApplianceType m_appType;
   // Appliance protocol
-  uint8_t m_protocol{};
+  // Seed to 0x03 so the first TX frame carries the historical default protocol byte;
+  // legacy OEM boards ignore 0x00 and never reply, which prevents the post-RX auto-correction.
+  uint8_t m_protocol{0x03};
   // Period flag
   bool m_isBusy{};
 
